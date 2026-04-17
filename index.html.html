@@ -1,0 +1,395 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+#app{background:#07080F;color:#fff;font-family:'Outfit',sans-serif;min-height:900px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;position:relative}
+.amb{position:absolute;inset:0;pointer-events:none;z-index:0}
+.a1{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(50,130,255,0.08) 0%,transparent 70%);top:-100px;right:-80px}
+.a2{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,30,0.06) 0%,transparent 70%);bottom:-80px;left:-60px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.01) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.01) 1px,transparent 1px);background-size:44px 44px}
+
+/* TOPBAR */
+.topbar{position:relative;z-index:10;background:rgba(7,8,15,0.95);border-bottom:1px solid rgba(255,255,255,0.06);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px)}
+.tb-brand{display:flex;align-items:center;gap:11px}
+.tb-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 20px rgba(59,130,246,0.3)}
+.tb-n{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.tb-n span{background:linear-gradient(90deg,#60A8FF,#FFD080);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tb-d{font-size:10px;color:rgba(255,255,255,0.27);margin-top:1px}
+.tb-stats{display:flex;gap:8px}
+.tst{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:9px;padding:6px 14px;text-align:center}
+.tv{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#60A8FF}
+.tl{font-size:9px;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.07em;margin-top:1px}
+.tb-right{display:flex;gap:8px;align-items:center}
+.ai-tag{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#60A8FF;padding:5px 12px;border-radius:20px;font-size:10.5px;font-weight:600}
+.live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#60A8FF;font-weight:600;background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.18);padding:5px 12px;border-radius:20px}
+.ld{width:6px;height:6px;background:#3B82F6;border-radius:50%;box-shadow:0 0 6px #3B82F6;animation:lp 2s infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:0;position:relative;z-index:2}
+
+/* LEFT */
+.left{display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.05);overflow-y:auto;background:rgba(255,255,255,0.01)}
+.left::-webkit-scrollbar{width:2px}
+.left::-webkit-scrollbar-thumb{background:rgba(59,130,246,0.3);border-radius:2px}
+.lsec{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.ls-lbl{font-size:9.5px;font-weight:700;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:9px}
+
+/* UPLOAD */
+.upload-zone{border:1.5px dashed rgba(59,130,246,0.3);border-radius:11px;padding:18px 14px;text-align:center;cursor:pointer;transition:all 0.25s;background:rgba(59,130,246,0.03)}
+.upload-zone:hover{border-color:rgba(59,130,246,0.6);background:rgba(59,130,246,0.08);transform:translateY(-1px)}
+.uz-icon{font-size:26px;margin-bottom:6px}
+.uz-t{font-size:12px;font-weight:600;color:rgba(255,255,255,0.55);margin-bottom:2px}
+.uz-t span{color:#60A8FF}
+.uz-s{font-size:10px;color:rgba(255,255,255,0.2)}
+
+/* DOC LIST */
+.doc-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:all 0.2s;margin-bottom:4px;border:1px solid transparent;position:relative}
+.doc-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px 0 0 2px;opacity:0;transition:opacity 0.2s}
+.doc-item:hover{background:rgba(255,255,255,0.04)}
+.doc-item.active{background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.2)}
+.doc-item.active::before{opacity:1;background:#3B82F6}
+.di-icon{width:32px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dt-inv{background:rgba(255,180,30,0.12);border:1px solid rgba(255,180,30,0.15)}
+.dt-con{background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.15)}
+.dt-rec{background:rgba(80,220,140,0.1);border:1px solid rgba(80,220,140,0.15)}
+.di-body{flex:1;min-width:0}
+.di-name{font-size:11.5px;font-weight:600;color:rgba(255,255,255,0.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di-meta{font-size:10px;color:rgba(255,255,255,0.28);margin-top:2px}
+.di-badge{font-size:9px;padding:2px 6px;border-radius:6px;font-weight:600;flex-shrink:0}
+.db-inv{background:rgba(255,180,30,0.15);color:#FFD080}
+.db-con{background:rgba(59,130,246,0.15);color:#60A8FF}
+.db-rec{background:rgba(80,220,140,0.12);color:#50DC8C}
+
+/* ANALYZE BTN */
+.analyze-btn{width:100%;background:linear-gradient(135deg,#2563EB,#1D4ED8);border:none;color:#fff;padding:12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;box-shadow:0 4px 18px rgba(37,99,235,0.3);position:relative;overflow:hidden}
+.analyze-btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);animation:sh 2.5s infinite}
+@keyframes sh{0%{left:-100%}100%{left:200%}}
+.analyze-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(37,99,235,0.4)}
+.analyze-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+
+/* RIGHT */
+.right{overflow-y:auto;padding:20px 24px}
+.right::-webkit-scrollbar{width:3px}
+.right::-webkit-scrollbar-thumb{background:rgba(59,130,246,0.2);border-radius:2px}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 30px}
+.e-glow{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(29,78,216,0.08));border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 18px;box-shadow:0 0 40px rgba(59,130,246,0.1)}
+.e-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.e-sub{font-size:12.5px;color:rgba(255,255,255,0.28);line-height:1.7;max-width:340px;margin:0 auto 18px}
+.e-feats{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.ef{background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.15);border-radius:20px;padding:5px 12px;font-size:10.5px;color:rgba(59,130,246,0.9);font-weight:500}
+
+/* RESULTS */
+.result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.rh-left{display:flex;align-items:center;gap:10px}
+.rh-icon{font-size:24px}
+.rh-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:rgba(255,255,255,0.85)}
+.rh-type{font-size:11px;color:rgba(255,255,255,0.3);margin-top:2px}
+.rh-right{display:flex;gap:6px}
+.rh-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.38);padding:5px 11px;border-radius:7px;font-size:10px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.rh-btn:hover{color:#fff;border-color:rgba(255,255,255,0.2)}
+.rh-btn.copied{background:rgba(80,220,140,0.15);border-color:rgba(80,220,140,0.3);color:#50DC8C}
+
+/* METRICS GRID */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.metric{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px}
+.m-lbl{font-size:9.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;font-weight:600}
+.m-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#F0EDE8;line-height:1}
+.m-sub{font-size:10px;color:rgba(255,255,255,0.25);margin-top:4px}
+.m-blue .m-val{color:#60A8FF}
+.m-amber .m-val{color:#FFD080}
+.m-green .m-val{color:#50DC8C}
+.m-red .m-val{color:#FF8080}
+
+/* SECTIONS */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.result-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:16px;animation:fu 0.4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.rc-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.rc-icon{font-size:13px}
+
+/* DATA ROWS */
+.data-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.data-row:last-child{border-bottom:none}
+.dr-key{font-size:11.5px;color:rgba(255,255,255,0.38)}
+.dr-val{font-size:11.5px;font-weight:600;color:rgba(255,255,255,0.82);font-family:'JetBrains Mono',monospace}
+.dr-val.blue{color:#60A8FF}
+.dr-val.amber{color:#FFD080}
+.dr-val.green{color:#50DC8C}
+.dr-val.red{color:#FF8080}
+
+/* FLAGS */
+.flag{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:9px;margin-bottom:6px}
+.flag.warn{background:rgba(255,180,30,0.07);border:1px solid rgba(255,180,30,0.18)}
+.flag.danger{background:rgba(255,80,80,0.07);border:1px solid rgba(255,80,80,0.18)}
+.flag.ok{background:rgba(80,220,140,0.06);border:1px solid rgba(80,220,140,0.16)}
+.flag-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.flag-text{font-size:11.5px;line-height:1.6}
+.flag.warn .flag-text{color:rgba(255,180,30,0.85)}
+.flag.danger .flag-text{color:rgba(255,120,120,0.9)}
+.flag.ok .flag-text{color:rgba(80,220,140,0.85)}
+.flag-text strong{font-weight:700}
+
+/* LINE ITEMS */
+.line-items{width:100%;border-collapse:collapse;font-size:11.5px}
+.li-head{background:rgba(255,255,255,0.04)}
+.li-head th{padding:7px 10px;text-align:left;color:rgba(255,255,255,0.35);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.06em}
+.li-row td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.68)}
+.li-row:last-child td{border-bottom:none}
+.li-row td:last-child{color:#60A8FF;font-family:'JetBrains Mono',monospace;font-weight:600}
+
+/* AI SUMMARY */
+.ai-summary{background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.as-header{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:#60A8FF;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+.as-text{font-size:12.5px;color:rgba(255,255,255,0.55);line-height:1.75}
+
+/* ACTIONS */
+.action-strip{background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.as-txt{font-size:12px;color:rgba(255,255,255,0.45)}
+.as-txt strong{color:#60A8FF}
+.as-actions{display:flex;gap:7px}
+.aa-btn{background:linear-gradient(135deg,#2563EB,#1D4ED8);border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:opacity 0.2s}
+.aa-btn:hover{opacity:0.85}
+.aa-btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.45);padding:7px 14px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.aa-btn-ghost:hover{color:#fff;border-color:rgba(255,255,255,0.25)}
+
+.tdots{display:inline-flex;gap:4px;align-items:center}
+.tdots span{width:6px;height:6px;background:#3B82F6;border-radius:50%;animation:td 1.2s infinite;opacity:0.5}
+.tdots span:nth-child(2){animation-delay:0.2s}
+.tdots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:0.5}30%{transform:translateY(-6px);opacity:1}}
+</style>
+
+<div id="app">
+  <div class="amb"><div class="a1"></div><div class="a2"></div><div class="grid-bg"></div></div>
+  <div class="topbar">
+    <div class="tb-brand">
+      <div class="tb-logo">📋</div>
+      <div>
+        <div class="tb-n"><span>DocLens AI</span></div>
+        <div class="tb-d">Invoice & contract analysis · Extract · Flag · Report</div>
+      </div>
+    </div>
+    <div class="tb-stats">
+      <div class="tst"><div class="tv" id="docCount">5</div><div class="tl">Documents</div></div>
+      <div class="tst"><div class="tv" id="flagCount">0</div><div class="tl">Flags Found</div></div>
+      <div class="tst"><div class="tv" id="totalVal">$0</div><div class="tl">Total Value</div></div>
+    </div>
+    <div class="tb-right">
+      <div class="ai-tag">Claude API · OCR</div>
+      <div class="live"><div class="ld"></div>Ready</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <div class="lsec">
+        <div class="ls-lbl">📁 Upload Document</div>
+        <div class="upload-zone" onclick="simulateUpload()">
+          <div class="uz-icon">📄</div>
+          <div class="uz-t"><span>Click to upload</span> or drop</div>
+          <div class="uz-s">PDF · DOCX · PNG · JPG · XLSX</div>
+        </div>
+      </div>
+      <div class="lsec">
+        <div class="ls-lbl">📂 Document Queue</div>
+        <div id="docList"></div>
+      </div>
+      <div class="lsec">
+        <button class="analyze-btn" id="analyzeBtn" onclick="analyze()">🔍 Analyze with AI</button>
+      </div>
+    </div>
+
+    <div class="right" id="right">
+      <div class="empty" id="emptyState">
+        <div class="e-glow">📋</div>
+        <div class="e-title">Upload a document to analyze</div>
+        <div class="e-sub">AI extracts key data from invoices and contracts — amounts, dates, parties, risks and anomalies — in seconds.</div>
+        <div class="e-feats">
+          <span class="ef">💰 Amount Extraction</span>
+          <span class="ef">📅 Date Detection</span>
+          <span class="ef">⚠️ Risk Flagging</span>
+          <span class="ef">📊 Line Items</span>
+          <span class="ef">🔍 Clause Analysis</span>
+          <span class="ef">📤 Export Report</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const docs=[
+  {id:1,name:'Invoice_TechFlow_Q4.pdf',icon:'🧾',cls:'dt-inv',badge:'db-inv',type:'Invoice',
+   data:{vendor:'TechFlow Inc',client:'Cadena AI Solutions',date:'Dec 15, 2025',due:'Jan 15, 2026',amount:'$8,450.00',tax:'$845.00',total:'$9,295.00',status:'Unpaid',daysLeft:12,
+   items:[{desc:'AI Automation Setup',qty:1,unit:'$5,000',total:'$5,000'},
+          {desc:'Monthly Retainer (Dec)',qty:1,unit:'$2,500',total:'$2,500'},
+          {desc:'API Integration',qty:3,unit:'$316.67',total:'$950'}],
+   flags:[{type:'warn',icon:'⚠️',msg:'<strong>Payment due in 12 days</strong> — schedule payment to avoid late fees'},
+          {type:'ok',icon:'✅',msg:'<strong>Amount matches contract</strong> — $9,295 aligns with signed agreement'},
+          {type:'warn',icon:'⚠️',msg:'<strong>Missing PO number</strong> — required for your accounting system'}],
+   summary:'This invoice from TechFlow Inc is for Q4 2025 services totaling $9,295. Payment is due in 12 days. All line items match the service agreement. One flag: missing purchase order number which may delay internal approval.'}},
+
+  {id:2,name:'Contract_ClientCorp_2026.docx',icon:'📝',cls:'dt-con',badge:'db-con',type:'Contract',
+   data:{party1:'Cadena AI Solutions',party2:'ClientCorp Ltd',signed:'Jan 1, 2026',expires:'Dec 31, 2026',value:'$42,000/year',payment:'Net 15',notice:'30 days',jurisdiction:'Colombia',
+   items:[{desc:'AI Chatbot Development',qty:'4 months',unit:'$3,500',total:'$14,000'},
+          {desc:'Monthly Maintenance',qty:'8 months',unit:'$2,500',total:'$20,000'},
+          {desc:'Training & Handover',qty:1,unit:'$8,000',total:'$8,000'}],
+   flags:[{type:'danger',icon:'🔴',msg:'<strong>Auto-renewal clause</strong> — contract renews automatically unless cancelled 30 days before Dec 31'},
+          {type:'warn',icon:'⚠️',msg:'<strong>Liability cap missing</strong> — no maximum liability clause found in sections 4-7'},
+          {type:'ok',icon:'✅',msg:'<strong>IP ownership clear</strong> — all deliverables transfer to client upon final payment'},
+          {type:'warn',icon:'⚠️',msg:'<strong>Payment terms tight</strong> — Net 15 is shorter than your standard Net 30'}],
+   summary:'This 12-month service agreement is valued at $42,000. Critical flag: auto-renewal clause requires action before December 1. Also missing a liability cap — recommend legal review before proceeding. IP ownership terms are clear and favorable.'}},
+
+  {id:3,name:'Receipt_AWS_Nov2025.pdf',icon:'🧾',cls:'dt-rec',badge:'db-rec',type:'Receipt',
+   data:{vendor:'Amazon Web Services',client:'Cadena AI',date:'Nov 30, 2025',due:'Paid',amount:'$127.43',tax:'$0.00',total:'$127.43',status:'Paid',daysLeft:0,
+   items:[{desc:'EC2 t3.medium (720h)',qty:'720h',unit:'$0.0416/h',total:'$29.95'},
+          {desc:'S3 Storage (180GB)',qty:'180GB',unit:'$0.023/GB',total:'$4.14'},
+          {desc:'Data Transfer Out',qty:'340GB',unit:'$0.09/GB',total:'$30.60'},
+          {desc:'Lambda Invocations',qty:'2.1M',unit:'$0.000029',total:'$60.90'}],
+   flags:[{type:'warn',icon:'⚠️',msg:'<strong>Lambda costs up 34%</strong> vs previous month — review function efficiency'},
+          {type:'ok',icon:'✅',msg:'<strong>Within budget</strong> — $127 vs $150 monthly budget = 15% under'},
+          {type:'ok',icon:'✅',msg:'<strong>No unexpected charges</strong> — all services match expected usage'}],
+   summary:'AWS receipt for November 2025 totaling $127.43 — paid and within budget. Notable: Lambda invocations cost jumped 34% from October. Recommend reviewing cold start configuration and function memory allocation to optimize costs.'}},
+];
+
+let activeDoc=null;
+let analyzedCount=0;
+let totalFlags=0;
+let totalValue=0;
+
+function renderDocs(){
+  const el=document.getElementById('docList');
+  el.innerHTML=docs.map(d=>`
+    <div class="doc-item ${activeDoc?.id===d.id?'active':''}" onclick="selectDoc(${d.id})">
+      <div class="di-icon ${d.cls}">${d.icon}</div>
+      <div class="di-body">
+        <div class="di-name">${d.name}</div>
+        <div class="di-meta">${d.type}</div>
+      </div>
+      <span class="di-badge ${d.badge}">${d.type}</span>
+    </div>`).join('');
+}
+
+function selectDoc(id){
+  activeDoc=docs.find(d=>d.id===id);
+  renderDocs();
+}
+
+function simulateUpload(){
+  const n={id:Date.now(),name:'Document_'+Math.ceil(Math.random()*99)+'.pdf',icon:'📄',cls:'dt-inv',badge:'db-inv',type:'Invoice',data:{vendor:'New Vendor',client:'Cadena AI',date:'Apr 2026',due:'May 2026',amount:'$1,200',tax:'$120',total:'$1,320',status:'Pending',daysLeft:30,items:[{desc:'Services',qty:1,unit:'$1,200',total:'$1,200'}],flags:[{type:'ok',icon:'✅',msg:'<strong>Document uploaded</strong> — ready for analysis'}],summary:'Newly uploaded document ready for AI analysis.'}};
+  docs.push(n);
+  renderDocs();
+  document.getElementById('docCount').textContent=docs.length;
+}
+
+async function analyze(){
+  if(!activeDoc){selectDoc(docs[0].id);}
+  const btn=document.getElementById('analyzeBtn');
+  btn.disabled=true;btn.textContent='Analyzing...';
+  document.getElementById('emptyState').style.display='none';
+  const right=document.getElementById('right');
+  right.innerHTML=`<div style="text-align:center;padding:70px 20px;color:rgba(255,255,255,0.3)"><div class="tdots"><span></span><span></span><span></span></div><div style="margin-top:14px;font-size:13px">Extracting data from ${activeDoc.name}...</div></div>`;
+  await new Promise(r=>setTimeout(r,1500));
+
+  analyzedCount++;
+  const d=activeDoc.data;
+  const flags=d.flags||[];
+  totalFlags+=flags.filter(f=>f.type!=='ok').length;
+  document.getElementById('flagCount').textContent=totalFlags;
+
+  const val=parseInt((d.total||d.value||'0').replace(/[^0-9]/g,''));
+  totalValue+=val;
+  document.getElementById('totalVal').textContent='$'+Math.round(totalValue/1000)+'K';
+
+  const isInvoice=activeDoc.type==='Invoice'||activeDoc.type==='Receipt';
+  const isContract=activeDoc.type==='Contract';
+
+  const itemsHtml=`<table class="line-items"><thead class="li-head"><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${(d.items||[]).map(i=>`<tr class="li-row"><td>${i.desc}</td><td>${i.qty}</td><td>${i.unit}</td><td>${i.total}</td></tr>`).join('')}</tbody></table>`;
+
+  const flagsHtml=(d.flags||[]).map(f=>`<div class="flag ${f.type}"><span class="flag-icon">${f.icon}</span><div class="flag-text">${f.msg}</div></div>`).join('');
+
+  let metricsHtml='';
+  if(isInvoice){
+    metricsHtml=`
+    <div class="metrics">
+      <div class="metric m-blue"><div class="m-lbl">Subtotal</div><div class="m-val">${d.amount}</div><div class="m-sub">Before tax</div></div>
+      <div class="metric m-amber"><div class="m-lbl">Tax</div><div class="m-val">${d.tax}</div><div class="m-sub">Applied rate</div></div>
+      <div class="metric m-green"><div class="m-lbl">Total Due</div><div class="m-val">${d.total}</div><div class="m-sub">${d.status}</div></div>
+      <div class="metric ${d.daysLeft>0?'m-amber':'m-green'}"><div class="m-lbl">Due Date</div><div class="m-val">${d.daysLeft>0?d.daysLeft+'d':'Paid'}</div><div class="m-sub">${d.daysLeft>0?'Days remaining':'Settled'}</div></div>
+    </div>`;
+  } else {
+    metricsHtml=`
+    <div class="metrics">
+      <div class="metric m-blue"><div class="m-lbl">Contract Value</div><div class="m-val">${d.value}</div><div class="m-sub">Total</div></div>
+      <div class="metric m-amber"><div class="m-lbl">Payment Terms</div><div class="m-val">${d.payment}</div><div class="m-sub">Days to pay</div></div>
+      <div class="metric m-green"><div class="m-lbl">Duration</div><div class="m-val">12mo</div><div class="m-sub">${d.signed} – ${d.expires}</div></div>
+      <div class="metric m-red"><div class="m-lbl">Notice Period</div><div class="m-val">${d.notice}</div><div class="m-sub">To terminate</div></div>
+    </div>`;
+  }
+
+  right.innerHTML=`
+  <div class="result-header">
+    <div class="rh-left">
+      <div class="rh-icon">${activeDoc.icon}</div>
+      <div>
+        <div class="rh-name">${activeDoc.name}</div>
+        <div class="rh-type">${activeDoc.type} · Analyzed ${new Date().toLocaleTimeString()}</div>
+      </div>
+    </div>
+    <div class="rh-right">
+      <button class="rh-btn" onclick="this.textContent='✅ Copied';this.classList.add('copied');setTimeout(()=>{this.textContent='📋 Export';this.classList.remove('copied')},2000)">📋 Export</button>
+      <button class="rh-btn" onclick="sendPrompt('Genera un reporte ejecutivo de este documento analizado para enviarlo por email')">📤 Send Report</button>
+    </div>
+  </div>
+
+  ${metricsHtml}
+
+  <div class="result-grid">
+    <div class="result-card">
+      <div class="rc-title"><span class="rc-icon">📊</span>${isContract?'Contract Parties':'Invoice Details'}</div>
+      ${isInvoice?`
+      <div class="data-row"><span class="dr-key">Vendor</span><span class="dr-val blue">${d.vendor}</span></div>
+      <div class="data-row"><span class="dr-key">Bill To</span><span class="dr-val">${d.client}</span></div>
+      <div class="data-row"><span class="dr-key">Issue Date</span><span class="dr-val">${d.date}</span></div>
+      <div class="data-row"><span class="dr-key">Due Date</span><span class="dr-val amber">${d.due}</span></div>
+      <div class="data-row"><span class="dr-key">Status</span><span class="dr-val ${d.status==='Paid'?'green':'amber'}">${d.status}</span></div>
+      `:`
+      <div class="data-row"><span class="dr-key">Party A</span><span class="dr-val blue">${d.party1}</span></div>
+      <div class="data-row"><span class="dr-key">Party B</span><span class="dr-val">${d.party2}</span></div>
+      <div class="data-row"><span class="dr-key">Signed</span><span class="dr-val">${d.signed}</span></div>
+      <div class="data-row"><span class="dr-key">Expires</span><span class="dr-val amber">${d.expires}</span></div>
+      <div class="data-row"><span class="dr-key">Jurisdiction</span><span class="dr-val">${d.jurisdiction}</span></div>
+      `}
+    </div>
+    <div class="result-card">
+      <div class="rc-title"><span class="rc-icon">⚠️</span>AI Flags (${flags.length})</div>
+      ${flagsHtml}
+    </div>
+  </div>
+
+  <div class="result-card" style="margin-bottom:14px">
+    <div class="rc-title"><span class="rc-icon">📋</span>Line Items</div>
+    ${itemsHtml}
+  </div>
+
+  <div class="ai-summary">
+    <div class="as-header">🤖 AI Executive Summary</div>
+    <div class="as-text">${d.summary}</div>
+  </div>
+
+  <div class="action-strip">
+    <div class="as-txt">✅ Analysis complete · <strong>${flags.filter(f=>f.type!=='ok').length} flag${flags.filter(f=>f.type!=='ok').length!==1?'s':''}</strong> require attention</div>
+    <div class="as-actions">
+      <button class="aa-btn" onclick="sendPrompt('Genera un reporte ejecutivo completo del documento ${activeDoc.name} en formato PDF')">📄 Full Report</button>
+      <button class="aa-btn-ghost" onclick="analyze()">🔄 Re-analyze</button>
+    </div>
+  </div>`;
+
+  btn.disabled=false;btn.textContent='🔍 Analyze with AI';
+}
+
+renderDocs();
+</script>
